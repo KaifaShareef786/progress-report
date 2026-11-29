@@ -1,24 +1,247 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Semester VII Class Reports</title><style>
-:root{--bg:#091220;--panel:#13213a;--text:#edf4ff;--muted:#a9bbd5;--accent:#79d8c6;--line:#2b3d58}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b3654,#091220 58%);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Arial}header,main,footer{padding:26px 5vw}header{padding-top:42px}.eyebrow{color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}h1{font-size:clamp(1.8rem,4vw,3rem);margin:.3em 0}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:22px 0}.stat,.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.stat strong{display:block;color:var(--accent);font-size:1.65rem}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}input,button{font:inherit}input{background:#0d192b;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:10px;min-width:230px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.open{cursor:pointer;background:#1d3450;color:var(--text);border:1px solid #3a5875;padding:9px 12px;border-radius:9px}.tabs button.active{border-color:var(--accent);color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}.roll{color:var(--accent);font-size:.82rem;font-weight:700}.card h3{margin:6px 0}.badge{display:inline-block;border-radius:22px;padding:5px 9px;font-size:.75rem;margin:5px 0 10px}.received{background:#154336;color:#8ee4d0}.missing{background:#4a3920;color:#f4d38e}.small{font-size:.9rem;color:var(--muted)}.reporttext{white-space:pre-wrap;overflow-wrap:anywhere;background:#091423;border:1px solid #263851;padding:16px;border-radius:10px;max-height:60vh;overflow:auto}.modal{position:fixed;inset:0;background:#000b;display:none;overflow:auto;padding:5vh 4vw;z-index:5}.modal.show{display:block}.modalbox{max-width:950px;margin:auto;background:#13213a;border:1px solid var(--line);border-radius:18px;padding:24px}.close{float:right}.note{border-left:4px solid var(--accent);background:#102a3c;padding:14px;border-radius:8px;color:var(--muted)}table{border-collapse:collapse;width:100%;min-width:600px}td,th{border-bottom:1px solid var(--line);padding:11px;text-align:left}th{color:var(--accent)}.overflow{overflow:auto}[hidden]{display:none!important}footer{border-top:1px solid var(--line);color:var(--muted)}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class Progress Reports | Professional Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0f18;--panel:#121929;--card:#162038;--line:#25324f;--fg:#e8edf7;--muted:#8d9bb8;--acc:#7fd6c8;--on:#06201c;--acc2:#1f3354;--ok:#6fcf97;--bad:#f0a08f;--warn:#f2c264;--m:#f2c264;--e:#c9a6ff;--a:#5fd3c8;--glow:#1d3558;box-sizing:border-box}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--card:#f8fafd;--line:#d9e0ec;--fg:#18202e;--muted:#5d6b85;--acc:#0f766e;--on:#fff;--acc2:#dff3f0;--ok:#1d7a47;--bad:#b4412c;--warn:#a06a00;--m:#f2c264;--e:#c9a6ff;--a:#5fd3c8;--glow:#dbe7f7}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f4f6fa;--panel:#fff;--card:#f8fafd;--line:#d9e0ec;--fg:#18202e;--muted:#5d6b85;--acc:#0f766e;--on:#fff;--acc2:#dff3f0;--ok:#1d7a47;--bad:#b4412c;--warn:#a06a00;--glow:#dbe7f7}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1100px 480px at 50% -12%,var(--glow) 0%,var(--bg) 62%) no-repeat,var(--bg);color:var(--fg);min-height:100vh;padding:env(safe-area-inset-top,0px) 14px env(safe-area-inset-bottom,0px);line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:18px}
+.eyebrow{color:var(--acc);letter-spacing:.14em;font-size:.72rem;text-transform:uppercase}
+h1{font-size:1.8rem;margin:6px 0 4px}
+.lead{color:var(--muted);margin:0 0 12px;font-size:.93rem;max-width:760px}
+button{font:inherit;color:var(--fg)}
+.ib{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.85rem}
+nav{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.nb{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.nb.on{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat small{color:var(--muted);font-size:.8rem;display:block}
+.stat b{font-size:1.6rem;color:var(--acc);display:block;margin-top:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.panel h3{margin:0 0 10px;font-size:.95rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.br{display:grid;grid-template-columns:150px 1fr 42px;gap:8px;align-items:center;font-size:.8rem;margin:5px 0;color:var(--muted)}
+.br em{font-style:normal;text-align:right;color:var(--fg)}
+.pb{height:9px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.pb i{display:block;height:100%;background:var(--acc)}
+.lo{background:var(--bad)!important}.mid{background:var(--warn)!important}.hi{background:var(--ok)!important}
+.tabs,.controls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.tab{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.88rem;cursor:pointer}
+.tab.on{background:var(--acc2);border-color:var(--acc);color:var(--acc)}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search input{flex:1;min-width:220px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:.88rem}
+.chk{font-size:.85rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.hint{color:var(--muted);font-size:.8rem;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:10px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.s.att{border-color:var(--warn)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.roll{font-family:ui-monospace,Menlo,monospace;color:var(--acc);font-size:.85rem}
+.name{font-size:1.08rem;font-weight:650}
+.badge{padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;color:#1b1400}
+.Morning{background:var(--m)}.Evening{background:var(--e)}.ADP{background:var(--a)}.Pending{background:var(--muted);color:var(--bg)}
+.flags{display:flex;flex-wrap:wrap;gap:5px}
+.fl{font-size:.74rem;padding:2px 9px;border-radius:999px;border:1px solid}
+.fl.ok{color:var(--ok);border-color:var(--ok)}.fl.no{color:var(--bad);border-color:var(--bad)}.fl.w{color:var(--warn);border-color:var(--warn)}
+.prow{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.prow b{color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:.72rem;padding:3px 8px;border-radius:7px;border:1px solid var(--line);color:var(--muted)}
+.chip.ok{color:var(--ok);border-color:var(--ok)}
+.link{background:none;border:none;color:var(--acc);cursor:pointer;padding:0;font-size:.85rem;align-self:flex-start}
+.det{display:none;font-size:.84rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.det li{margin:3px 0}
+.s.open .det{display:block}
+.empty{color:var(--muted);text-align:center;padding:24px;grid-column:1/-1}
+.topic{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card);cursor:pointer}
+.topic input{margin-top:4px;width:18px;height:18px;accent-color:var(--acc);flex:0 0 auto}
+.topic.done{border-color:var(--ok)}
+.topic.done .t{text-decoration:line-through;color:var(--muted)}
+.topic .g{font-size:.72rem;color:var(--acc);text-transform:uppercase;letter-spacing:.08em}
+.lk{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.abtn{display:inline-block;padding:7px 13px;border-radius:9px;background:var(--acc);color:var(--on);text-decoration:none;font-size:.82rem;font-weight:600}
+.abtn.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.abtn.off{background:transparent;color:var(--muted);border:1px dashed var(--line);font-weight:400;cursor:default}
+.hide{display:none}
+footer{color:var(--muted);font-size:.78rem;text-align:center;margin:20px 0 30px}
+@media print{body{background:#fff;color:#000}.nav,nav,.controls,.search,.ib,.link{display:none!important}.det{display:block!important}.s{break-inside:avoid}.hide{display:block!important}}
 
-.ml-tracker{margin-top:34px}.ml-intro{color:var(--muted);line-height:1.6}.ml-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0}.ml-stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.ml-stat strong{display:block;font-size:1.6rem;color:var(--accent)}.ml-controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.ml-controls input,.ml-controls select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;min-width:190px}.ml-topic-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.ml-group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.ml-group h3{margin-top:0}.ml-topic{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.ml-topic:last-child{border-bottom:0}.ml-topic input{margin-top:4px;accent-color:var(--accent)}.ml-topic label{line-height:1.45;cursor:pointer}.ml-topic small{display:block;color:var(--muted);margin-top:3px}.ml-progress{height:10px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:10px 0}.ml-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.ml-foot{font-size:.88rem;color:var(--muted);line-height:1.5;margin-top:14px}
-</style></head><body><header><div class="eyebrow">BS Mathematics · Semester VII</div><h1>Class Progress Reports</h1><p class="muted">72 roster students. Reports included from the archive are displayed with extracted text; students whose reports were not provided have an informative template. Search names/roll numbers and open each report.</p><div class="stats"><div class="stat"><strong>72</strong>Roster students</div><div class="stat"><strong id="receivedCount">0</strong>Reports received & converted</div><div class="stat"><strong id="missingCount">0</strong>Missing-report templates</div><div class="stat"><strong>20</strong>PDFs in archive</div></div><div class="note"><b>Note:</b> Missing templates include shared course context only, clearly labelled as class-level context—not individual accomplishments. Two PDFs do not match the supplied roster: Aleeha Azfar and an unidentified report.</div></header><main><h2>Student directory</h2><div class="toolbar"><input id="q" placeholder="Search name or roll number" oninput="render()"><div class="tabs"><button class="active" onclick="setGroup('all',this)">All students</button><button onclick="setGroup('sheet1',this)">Sheet 1 · BS-M</button><button onclick="setGroup('sheet2',this)">Sheet 2 · Evening</button><button onclick="setGroup('received',this)">Reports received</button><button onclick="setGroup('missing',this)">Missing reports</button></div></div><div class="grid" id="cards"></div><h2 style="margin-top:34px">Reports not matched to roster</h2><div class="grid" id="extras"></div><h2 style="margin-top:34px">Comparison themes</h2><div class="panel overflow"><table><thead><tr><th>Area</th><th>What appears in submitted reports</th><th>Comparison note</th></tr></thead><tbody><tr><td>Machine Learning</td><td>Regression, classification, Decision Trees, Random Forest, evaluation</td><td>Exact student-specific details appear in their report pages</td></tr><tr><td>Generative AI</td><td>Prompt engineering, chatbots, AI assistants and apps</td><td>Different levels of exploration/implementation are described</td></tr><tr><td>Python & data analytics</td><td>Python, data handling, model training and analysis</td><td>Do not treat a mention as proof of mastery</td></tr><tr><td>Websites / portfolios</td><td>Portfolio websites, deployed applications and digital presentation</td><td>Some reports include links or implementation details</td></tr><tr><td>Inventory / business modelling</td><td>Inventory risk, demand prediction, dead-stock alerts and dashboards</td><td>Some projects use synthetic data; check individual report wording</td></tr><tr><td>Automation / ERP</td><td>Workflow automation and ERP exploration in some reports</td><td>Exploration and completed implementation are distinguished</td></tr><tr><td>Mathematics courses</td><td>Optimization, Game Theory and mathematical foundations mentioned in class context/reports</td><td>Class-wide curriculum, not an individual project</td></tr></tbody></table></div>
-<section class="ml-tracker" id="mlTracker">
-<h2>Machine Learning Course — Topic Progress Tracker</h2>
-<p class="ml-intro">A searchable checklist of Machine Learning topics found in the submitted class reports, plus topics to verify or study next. Tick or untick topics as the class progresses. Your changes are saved in this browser.</p>
-<div class="ml-summary">
- <div class="ml-stat"><strong id="mlTotal">0</strong>Total tracked topics</div>
- <div class="ml-stat"><strong id="mlCovered">0</strong>Marked covered</div>
- <div class="ml-stat"><strong id="mlRemaining">0</strong>Not yet marked</div>
- <div class="ml-stat"><strong id="mlPercent">0%</strong>Progress</div>
+/* Professional portrait dashboard refresh */
+:root{color-scheme:light;--bg:#f3f6fb;--panel:#fff;--card:#fff;--line:#e1e7f0;--fg:#17243a;--muted:#64748b;--acc:#2563eb;--on:#fff;--acc2:#eaf1ff;--ok:#168454;--bad:#c2413b;--warn:#a66a08;--glow:#e8efff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1424;--panel:#111e32;--card:#16243a;--line:#293b56;--fg:#edf3ff;--muted:#9aabc4;--acc:#7da9ff;--on:#10203d;--acc2:#1d3458;--ok:#6fcf97;--bad:#f0a08f;--warn:#f2c264;--glow:#1b2c49}
+body{background:var(--bg);padding:20px 16px;line-height:1.5}.wrap{max-width:880px;margin:0 auto}
+.head{align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin:0 0 16px;box-shadow:0 8px 28px rgba(25,45,80,.06)}
+.eyebrow{font-weight:750;letter-spacing:.13em}h1{font-size:clamp(1.65rem,4vw,2.25rem);letter-spacing:-.035em;color:var(--fg);margin:7px 0}.lead{max-width:620px;line-height:1.65}
+.head-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:250px}.ib{border-radius:10px;padding:9px 12px;font-weight:600;background:var(--panel)}.ib.primary{background:var(--acc);color:var(--on);border-color:var(--acc)}
+nav{background:var(--panel);border:1px solid var(--line);padding:7px;border-radius:14px;margin:0 0 16px}.nb{border:0;background:transparent;font-weight:650}.nb.on{box-shadow:0 2px 8px rgba(30,70,140,.12)}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat{border-radius:15px;padding:15px;box-shadow:0 3px 12px rgba(25,45,80,.035)}.stat small{font-weight:600}.stat b{font-size:1.8rem;letter-spacing:-.04em}
+.panel{border-radius:17px;padding:17px;box-shadow:0 4px 18px rgba(25,45,80,.035)}.two{grid-template-columns:1fr;gap:12px}.br{grid-template-columns:minmax(120px,190px) 1fr 38px;font-size:.82rem;margin:9px 0}.pb{height:10px;border:0;background:var(--line)}
+.tabs{gap:7px}.tab{font-weight:600;padding:7px 14px}.search input{min-width:190px;border-radius:11px}select{border-radius:10px}
+.grid{grid-template-columns:1fr;gap:10px;margin-top:14px}.s{border-radius:15px;padding:16px;gap:9px;box-shadow:0 3px 12px rgba(25,45,80,.035)}.s.att{border-left:4px solid var(--warn)}.name{font-size:1.12rem}.roll{font-weight:700}.chip{border-radius:8px;padding:4px 9px}.abtn{border-radius:8px}.topic{border-radius:12px}footer{padding:12px 10px}
+@media(max-width:620px){body{padding:12px 10px}.head{display:block;padding:18px}.head-actions{justify-content:flex-start;max-width:none;margin-top:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.br{grid-template-columns:112px 1fr 32px;font-size:.74rem}.controls{align-items:stretch}}
+@page{size:A4 portrait;margin:12mm}
+@media print{body{padding:0;background:#fff!important;color:#111!important}.wrap{max-width:none}.head{box-shadow:none;border:0;padding:0 0 10px}.head-actions,nav,.tabs,.search,.controls,.link{display:none!important}.stats{grid-template-columns:repeat(3,1fr)}.stat,.panel,.s{box-shadow:none;break-inside:avoid;background:#fff!important;color:#111!important;border-color:#ddd!important}.grid{grid-template-columns:1fr!important}.s{padding:10px}.det{display:block!important;color:#444!important}.hide{display:none!important}.pb{border:1px solid #ddd}.abtn{color:#111!important;border:1px solid #bbb!important;background:#fff!important}footer{color:#555}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="eyebrow">BS Mathematics · Semester VII · Fundamentals of Machine Learning</div>
+      <h1>Class Progress Reports</h1>
+      <p class="lead">A clear, portrait-format overview of student reports, project progress, machine-learning coverage and items that need attention.</p>
+    </div>
+    <div class="head-actions"><button class="ib primary" id="csv">Download CSV</button><button class="ib" id="htmlDownload">Download HTML</button><button class="ib" id="prt">Print report</button><button class="ib" id="thm">Toggle theme</button></div>
+  </div>
+  <nav>
+    <button class="nb on" data-v="roster">Class reports</button>
+    <button class="nb" data-v="overview">Class overview</button>
+    <button class="nb" data-v="topics">ML topic checklist</button>
+  </nav>
+
+  <section id="roster">
+    <div class="stats" id="stats"></div>
+    <div class="panel">
+      <div class="tabs" id="tabs"></div>
+      <div class="search"><input id="q" type="search" placeholder="Search name or roll no. (e.g. BSM-23-42, 2501, bsmathm2501, Muskan)" autocomplete="off"><button class="ib" id="clr">Clear</button></div>
+      <div class="controls" style="margin-top:10px">
+        <select id="sort"><option value="roll">Sort: shift, then roll no.</option><option value="name">Sort: name A–Z</option><option value="hi">Sort: most complete first</option><option value="lo">Sort: least complete first</option></select>
+        <select id="tf"></select>
+        <label class="chk"><input type="checkbox" id="att"> Needs attention only</label>
+        <label class="chk"><input type="checkbox" id="hasl"> Has artifact link</label><span class="hint" id="count"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="overview" class="hide">
+    <div class="two">
+      <div class="panel"><h3>Project steps completed across the class</h3><div id="stepBars"></div></div>
+      <div class="panel"><h3>Machine learning topics covered</h3><div id="topBars"></div><h3 style="margin-top:16px">Report status by shift</h3><div id="shiftBars"></div></div>
+    </div>
+    <div class="panel"><h3>Items to check</h3><ul id="issues" style="margin:0;padding-left:18px;font-size:.88rem;color:var(--muted)"></ul></div>
+  </section>
+
+  <section id="topics" class="hide">
+    <div class="panel">
+      <div class="stats"><div class="stat"><small>Topics tracked</small><b id="tTotal">0</b></div><div class="stat"><small>Ticked</small><b id="tDone">0</b></div><div class="stat"><small>Still to cover</small><b id="tLeft">0</b></div></div>
+      <div class="pb" style="margin-bottom:10px"><i id="tBar" style="width:0"></i></div>
+      <div class="controls"><select id="tGroup"></select><button class="ib" id="tReset">Reset ticks</button></div>
+      <div id="tList"></div>
+    </div>
+  </section>
+
+  <footer>Built from the progress reports received. Shift follows the roll number and should be checked against the official list. Project step labels are assumed from the topic list.</footer>
 </div>
-<div class="ml-progress"><span id="mlBar"></span></div>
-<div class="ml-controls">
- <input id="mlSearch" type="search" placeholder="Search an ML topic..." oninput="renderML()">
- <select id="mlFilter" onchange="renderML()"><option value="all">All topics</option><option value="covered">Covered</option><option value="remaining">Not yet marked</option></select>
-</div>
-<div class="ml-topic-groups" id="mlTopics"></div>
-<p class="ml-foot"><b>Important:</b> “Covered in reports” means the topic appears in at least one submitted report; it does not prove that every student or the whole class has completed it. The “not yet marked” topics are a suggested course checklist, not a confirmed official syllabus. Update statuses after checking with the instructor.</p>
-</section>
-</main><footer>Created from the supplied roster and PDFs. Verify OCR text for scanned pages before submission/public publication.</footer><div class="modal" id="modal"><div class="modalbox"><button class="close open" onclick="closeModal()">Close ✕</button><div id="modalcontent"></div></div></div><script>
-const students=[{"roll": "BS-M-23-02", "name": "Hafiza Sidra Tul Muntaha", "group": "sheet1", "status": "Report missing — template included", "source": "No matching original PDF", "text": "STUDENT REPORT TEMPLATE\nStudent: Hafiza Sidra Tul Muntaha\nRoll Number: BS-M-23-02\n\nOriginal individual report not included in archive.\n\nCLASS-LEVEL CONTEXT (not attributed as personal achievements):\n• Machine Learning topics appearing in supplied reports: regression, classification, decision trees, Random Forest, training/evaluation.\n• Generative AI topics appearing in supplied reports: prompt engineering, chatbots, AI application exploration.\n• Mathematics course context: Optimization Theory and Game Theory.\n• Some reports describe portfolios, web apps, inventory projects, automation and digital-signature work.\n\nIndividual projects, tools used, skills demonstrated, and completion status: Not verified. Please add this student's own report to replace this template.", "received": false}, {"roll": "BS-M-23-04", "name": "Anam Hashmat", "group": "sheet1", "status": "Report missing — template included", "source": "No matching original PDF", "text": "STUDENT REPORT TEMPLATE\nStudent: Anam Hashmat\nRoll Number: BS-M-23-04\n\nOriginal individual report not included in archive.\n\nCLASS-LEVEL CONTEXT (not attributed as personal achievements):\n• Machine Learning topics appearing in supplied reports: regression, classification, decision trees, Random Forest, training/evaluation.\n• Generative AI topics appearing in supplied reports: prompt engineering, chatbots, AI application exploration.\n• Mathematics course context: Optimization Theory and Game Theory.\n• Some reports describe portfolios, web apps, inventory projects, automation and digital-signature work.\n\nIndividual projects, tools used, skills demonstrated, and completion status: Not verified. Please add this student's own report to replace this template.", "received": false}, {"roll": "BS-M-23-05", "name": "Mahjabeen", "group": "sheet1", "status": "Report missing — template included", "source": "No matching original PDF", "text": "STUDENT REPORT TEMPLATE\nStudent: Mahjabeen\nRoll Number: BS-M-23-05\n\nOriginal individual report not included in archive.\n\nCLASS-LEVEL CONTEXT (not attributed as personal achievements):\n• Machine Learning topics appearing in supplied reports: regression, classification, decision trees, Random Forest, training/evaluation.\n• Generative AI topics appearing in supplied reports: prompt engineering, chatbots, AI application exploration.\n• Mathematics course context: Optimization Theory and Game Theory.\n• Some reports describe portfolios, web apps, inventory projects, automation and digital-signature work.\n\nIndividual projects, tools used, skills demonstrated, and completion status: Not verified. Please add this student's own report to replace this template.", "received": false}, {"roll": "BS-M-23-08", "name": "Zainab Akram Rao", "group": "sheet1", "status": "Report missing — template included", "source": "No matching original PDF", "text": "STUDENT REPORT TEMPLATE\nStudent: Zainab Akram Rao\nRoll Number: BS-M-23-08\n\nOriginal individual report not included in archive.\n\nCLASS-LEVEL CONTEXT (not attributed as personal achievements):\n• Machine Learning topics appearing in supplied reports: regression, classification, decision trees, Random Forest, training/evaluation.\n• Generative AI topics appearing in supplied reports: prompt engineering, chatbots, AI application exploration.\n• Mathematics course context: Optimization Theory and Game Theory.\n• Some reports describe portfolios, web apps, inventory projects, automation and digital-signature work.\n\nIndividual projects, tools used, skills demonstrated, and completion status: Not verified. Please add this student's own report to replace this template.", "received": false}, {"roll": "BS-M-23-09", "name": "Malaika Mushtaq", "group": "sheet1", "status": "Report missing — template included", "source": "No matching original PDF", "text": "STUDENT REPORT TEMPLATE\nStudent: Malaika Mushtaq\nRoll Number: BS-M-23-09\n\nOriginal individual report not included in archive.\n\nCLASS-LEVEL CONTEXT (not attributed as personal achievements):\n• Machine Learning topics appearing in supplied reports: regression, classification, decision trees, Random Forest, training/evaluation.\n• Generative AI topics appearing in supplied reports: prompt engineering, chatbots, AI application exploration.\n• Mathematics course context: Optimization Theory and Game Theory.\n• Some reports describe portfolios, web apps, inventory projects, automation and digital-signature work.\n\nIndividual projects, tools used, skills demonstrated, and completion status: Not verified. Please add this student's own report to replace this template.", "received": false}, {"roll": "BS-M-23-10", "name": "Anam Arfat", "group": "sheet1", "status": "Report missing — template included", "source": "No matching original PDF", "text": "STUDENT REPORT TEMPLATE\nStudent: Anam Arfat\nRoll Number: BS-M-23-10\n\nOriginal individual report not included in archive.\n\nCLASS-LEVEL CONTEXT (not attributed as personal achievements):\n• Machine Learning topics appearing in supplied reports: regression, classification, decision trees, Random Forest, training/evaluation.\n• Generative AI topics appearing in supplied reports: prompt engineering, chatbots, AI application exploration.\n• Mathematics course context: Optimization Theory and Game Theory.\n• Some reports describe portfolios, web apps, inventory projects, automation and digital-signature work.\n\nIndividual projects, tools used, skills demonstrated, and completion status: Not verified. Please add this student's own report to replace this template.", "received": false}, {"roll": "BS-M-23-12", "name": "Tania Ramzan", "group": "sheet1", "status": "Report missing — template included", "source": "No matching original PDF", "text": "STUDENT REPORT TEMPLATE\nStudent: Tania Ramzan\nRoll Number: BS-M-23-12\n\nOriginal individual report not included in archive.\n\nCLASS-LEVEL CONTEXT (not attributed as personal achievements):\n• Machine Learning topics appearing in supplied reports: regression, classification, decision trees, Random Forest, training/evaluation.\n• Generative AI topics appearing in supplied reports: prompt engineering, chatbots, AI application exploration.\n• Mathematics course context: Optimization Theory and Game Theory.\n• Some reports describe portfolios, web apps, inventory projects, automation and digital-signature work.\n\nIndividual projects, tools used, skills demonstrated, and completion status: Not verified. Please add this student's own report to replace this template.", "received": false}, {"roll": "BS-M-23-13", "name": "Mesam Abbas", "group": "sheet1", "status": "Report missing — template included", "source": "No matching original PDF", "text": "STUDENT REPORT TEMPLATE\nStudent: Mesam Abbas\nRoll Number: BS-M-23-13\n\nOriginal individual report not included in archive.\n\nCLASS-LEVEL CONTEXT (not attributed as personal achievements):\n• Machine Learning topics appearing in supplied reports: regression, classification, decision trees, Random Forest, training/evaluation.\n• Generative AI topics appearing in supplied reports: prompt engineering, chatbots, AI application exploration.\n• Mathematics course context: Optimization Theory and Game Theory.\n• Some reports describe portfolios, web apps, inventory projects, automation and digital-signature work.\n\nIndividual projects, tools used, skills demonstrated, and completion status: Not verified. Please add this student's own report to replace this template.", "received": false}, {"roll": "BS-M-23-14", "name": "Muhammad Usman Javed", "group": "sheet1", "status": "Report missing — template included", "source": "No matching original PDF", "text": "STUDENT REPORT TEMPLATE\nStudent: Muhammad Usman Javed\nRoll Number: BS-M-23-14\n\nOriginal individual report not included in archive.\n\nCLASS-LEVEL CONTEXT (not attributed as personal achievements):\n• Machine Learning topics appearing in supplied reports: regression, classification, decision trees, Random Forest, training/evaluation.\n• Generative AI topics appearing in supplied reports: prompt engineering, chatbots, AI application exploration.\n• Mathematics course context: Optimization Theory and Game Theory.\n• Some reports describe portfolios, web apps, inventory projects, automation and digital-signature work.\n\nIndividual projects, tools used, skills demonstrated, and completion status: Not verified. Please add this student's own report to replace this template.", "received": false}, {"roll": "BS-M-23-15", "name": "Pari Gull", "group": "sheet1", "status": "Report supplied", "source": "Pari Gull- Progress-Report.pdf", "text": "Pari Gull\n\nBS 7th Morning\nProgress Report [xe\n\nReporting Period: November 2026\n\nDuring November 2026, I transitioned from theoretical learning to practical, project-based development.\nI built functional applications, dashboards, automation workflows, and professional materials, with a focus\non data analytics, business analytics, software development, and quantitative finance.\n\no\n8\n\nng & Projects\nMachine Learning & Data Analytics\n\n* Supervised & unsupervised learning, regression, classification, decision trees, entropy, information gain.\n* Gini index, Random Forest. Model evaluation: MAE, RMSE, R? and training time.\n\nProgramming & Development\n\n* Python, HTML, CSS, SQL, Java, VS Code, GitHub, Jupyter Notebook.\n* Projects: Personal Finance Tracker and Linear Algebra Playground.\nPractical ML Project - FMCG Demand Forecasting\n\n* Demand Forecasting and Replenishment Decision Support System using simulated beverage sales data.\n* Preprocessing, feature engineering, model comparison and Random Forest selection. Streamlit dashboard.\n\nWorkflow Automation\n\n* n8n and Zapier: triggers, actions, Google Forms integration, email automation, approval workflows.\n¢ Alcontent generation. Built functional workflows.\n\nDatabase Management\n* MySQL, relational design, normalization and SQL queries. Built Restaurant Management System.\n\nMathematics & Quantitative Finance\n\n* Calculus, differential equations, stochastic calculus, Brownian motion, Ité integrals, portfolio optimization.\n* CAPM, VaR and Expected Shortfall.\n\nFinancial Project Planning\n\n* Portfolio Risk and Value-at-Risk Simulator using Pakistan Stock Exchange (PSX) data.\n\n* Monte Carlo simulation and risk analysis.\n\nAI Project - DocuMind AI (RAG Document Assistant)\n\n¢ Intelligent RAG Document Assistant —- Upload documents, ask in natural language, get answers with references.\n* RAG: embeddings, semantic search, vector retrieval + LLM. Tech: React, TypeScript, Node.js, Express.\n\n* Sentence Transformers, Vector Search, Grog API. Live: ragbased-app.vercel.app\n\nProfessional Portfolio Website\n\n* Designed and deployed a personal portfolio showcasing projects, skills, and professional profile.\n* Highlights work in ML, Al, Data Analytics and Web Development. Live: my-portfolio-iota~sandy-59.vercel.app\n\nAI & Professional Development\n\n* Prompt engineering, Al-assisted development, ChatGPT, Google AI Studio.\n* Upgraded portfolio, CV, LinkedIn profile, and technical documenta
+
+<script>
+const REQ=["PF","DS","DW","EDA","FE","BASE","MM","VAL","HP","INT","DEC"];
+const STEP_L={PF:"Problem framing",DS:"Data sourcing",DW:"Data wrangling",EDA:"Exploratory analysis",FE:"Feature engineering",BASE:"Baseline model",MM:"Model comparison",VAL:"Validation",HP:"Hyperparameter tuning",INT:"Interpretation",DEC:"Business decision"};
+const TOP=["REG","CLS","CLU","ANO"];
+const TOP_L={REG:"Regression",CLS:"Classification",CLU:"Clustering/PCA",ANO:"Anomaly detection"};
+const ROSTER=[
+["BSM-22-06","Hasnain Nawaz","PF DS DW FE BASE MM VAL","REG"],
+["BSM-23-02","Sidra Tul Muntaha","PF","" ],
+["BSM-23-04","Anam Hashmat","PF","CLS"],
+["BSM-23-05","Mahjabeen","PF DS DW FE","REG CLS"],
+["BSM-23-08","Zainab Akram Rao","PF DS DW FE","CLS"],
+["BSM-23-09","Malaika Mushtaq","PF","CLS"],
+["BSM-23-10","Anam Arfat","PF DS DW FE MM","CLS REG"],
+["BSM-23-15","Pari Gull","PF DS DW FE MM VAL","REG CLS"],
+["BSM-23-17","Rebiya Ismail","PF","CLS"],
+["BSM-23-18","Hadisa Mariyum","PF DW FE VAL","CLS"],
+["BSM-23-19","Sania Irshad","PF DS DW FE BASE VAL DEC","CLS"],
+["BSM-23-20","Veisha Bakir","PF DW","CLS"],
+["BSM-23-22","Ambreen Arif","PF","" ],
+["BSM-23-23","Tayyaba Iftikhar","PF DW FE VAL","REG"],
+["BSM-23-24","Muhammad Saqlain","PF DW FE","CLS ANO"],
+["BSM-23-25","Mantasha","PF DS DW FE","REG CLS"],
+["BSM-23-25","Tania Ramzan (roll same as Mantasha, verify)","PF","REG CLS"],
+["BSM-23-26","Kaifa Shareef","PF DW FE","CLS"],
+["BSM-23-28","Zunaira Jameel","PF DS DW FE BASE MM VAL HP INT","CLS"],
+["BSM-23-29","Shumaila","PF DS DW FE MM VAL","CLS CLU"],
+["BSM-23-32","Khadija Sammar (roll as per chat, verify)","PF DS DW FE MM","CLS REG CLU","Morning"],
+["BSM-23-33","Mubara Saleem","PF DS DW FE MM VAL","CLS"],
+["BSM-23-35","Tehseen BiBi","PF","REG"],
+["BSM-23-36","Kainat Aslam","PF","CLS","Morning"],
+["BSM-23-37","Rashid Hussain","PF DS DW FE VAL","REG CLS"],
+["BSM-23-38","Aiman Iqbal","","" ],
+["BSM-23-40","Muhammad Arif","PF","CLS"],
+["BSM-23-41","Intezar Mehdi","PF DS DW FE BASE MM VAL","CLS"],
+["BSM-23-42","Muskan","PF","CLS"],
+["BSM-23-43","Hinza Sohail","PF","" ],
+["BSM-23-48","Arbaz Akram","PF DW","ANO"],
+["BSM-23-49","Muhammad Asad","PF DS","CLS","Morning"],
+["BSM-23-55","Muhammad Talha Khan","PF DW FE VAL","REG"],
+["BSE-23-01","Muhammad Kashif","PF","CLS"],
+["BSE-23-02","Noor Fatima","PF DW FE","CLS"],
+["BSE-23-03","Sanam Attique","PF DS DW FE","REG CLS"],
+["BSE-23-04","Muniba Maqsood","PF DW FE","REG CLS"],
+["BSE-23-06","Sana Nisar","PF DW FE MM","REG CLS"],
+["BSE-23-08","Aqsa Shaheen","PF DS DW FE VAL","CLS"],
+["BSE-23-09","Ateeq ur Rehman","PF DS DW FE VAL","CLS REG"],
+["BSE-23-10","Muhammad Abdullah Haroon","PF DS DW FE MM VAL INT DEC","CLS"],
+["BSE-23-11","Muhammad Umar","PF FE","CLS"],
+["BSE-23-12","Ayesha Waheed","PF DS DW FE VAL INT","ANO"],
+["BSE-23-13","Esha Khurram","PF DS DW FE INT","ANO"],
+["BSE-23-15","Iqra Azeem","PF","" ],
+["BSE-23-16","Muhammad Faisal Iqbal","PF","REG"],
+["BSE-23-17","Muhammad Raheel","PF DS FE","CLS"],
+["BSE-23-22","Muhammad Umair","PF","REG CLS"],
+["BSE-23-23","Muhammad Kashif Nawaz","PF","CLS"],
+["BSE-23-24","Umar Farooq","PF DS DW","CLS"],
+["BSE-23-25","Hafsa Rasheed","PF DS DW FE VAL","CLS"],
+["BSE-23-26","Alishba Rasool","PF DW","CLS"],
+["BSE-23-27","Nimra Sharif","PF","" ],
+["BSE-23-31","Kashif Riaz","PF","CLS"],
+["BSE-23-35","Rao Abdul Rehman Ashraf","PF DS DW FE","CLS"],
+["BSE-23-36","Danish Raza","PF","REG"],
+["BSE-23-37","Muhammad Waqas","PF","CLS"],
+["BSE-2210","Mahboob Ahmed (roll as written in chat, verify)","PF DS","CLS"],
+["BSM-25-01","Aleeha Azfar","PF DS DW FE MM","CLS"],
+["BSM-25-02","Bilal Iqbal","PF","CLS"],
+["BSM-25-03","Laiba Hayat","PF DS DW FE MM","CLS"],
+["BSM-25-09","Arisha Aslam","PF DW FE","CLS"],
+["","Zikra Haroon","PF","" ],
+["","Muhammad Danish (roll not given in report, add manually)","PF DS DW FE VAL","CLS ANO"]
+];
+
+const TOPICS=[
+["Problem framing: business problem to ML problem","Foundations"],
+["Data acquisition and wrangling","Foundations"],
+["Exploratory data analysis","Foundations"],
+["Feature engineering","Foundations"],
+["Scikit-learn workflow (X, y, pipelines)","Foundations"],
+["Linear and logistic regression","Supervised"],
+["K-nearest neighbours","Supervised"],
+["Naive Bayes","Supervised"],
+["Support vector machines","Supervised"],
+["Decision trees (entropy, Gini)","Supervised"],
+["Random forest","Supervised"],
+["Regression trees and random forest regressor","Supervised"],
+["Principal component analysis (PCA)","Unsupervised"],
+["K-means clustering","Unsupervised"],
+["Gaussian mixture models","Unsupervised"],
+["HDBSCAN and kernel density estimation","Unsupervised"],
+["Anomaly detection (supervised, clustering, density)","Unsupervised"],
+["Isolation Forest","Unsupervised"],
+["Accuracy, precision, recall, F1","Evaluation"],
+["ROC-AUC and PR-AUC","Evaluation"],
+["MAE, MSE, RMSE, R-squared","Evaluation"],
+["Cross-validation, data leakage and class imbalance","Evaluation"],
+["Hyperparameter tuning (grid and randomized search)","Evaluation"],
+["Baseline models and model comparison","Evaluation"],
+["Interpretation and business decision","Evaluation"]
+];
+
+const WORK={"Hasnain Nawaz":"Demand forecasting and inventory planner: Random Forest compared with a moving-average baseline (MAE, RMSE, WAPE). Mean-variance portfolio study. NOVA RAG chatbot prototype.","Sidra Tul Muntaha":"Production Downtime and Maintenance Decision Intelligence (hackathon, 19th of 2,648). Agentic AI career assistant. CipherLens cipher tool (built). FinancePilot, Exam AI and SME CashFlow AI in progress.","Anam Hashmat":"Near Expiry Risk Prediction (studied KNN, Decision Tree, Logistic Regression). AI text summarizer and Document Intelligence Assistant. FMCG application.","Zainab Akram Rao":"Smart Stock AI: Decision Tree stock-out risk model for FMCG. Zapier PDF chatbot and n8n automation. Stock volatility web app in progress.","Malaika Mushtaq":"Stock price scenario simulator (OGDC) using Brownian and geometric Brownian motion. PSX portfolio optimisation (planned). AI student assistant in n8n (planned).","Anam Arfat":"SKU classification into fast, slow and non-moving items, six models compared (accuracy not yet reported). Simplex profit maximisation. BZU assessment portal in progress.","Pari Gull":"FMCG demand forecasting with Random Forest and Streamlit dashboard. DocuMind AI RAG assistant. Portfolio risk, VaR and CAPM study. Linear Algebra playground.","Rebiya Ismail":"Smart Stock AI: Decision Tree model for FMCG stock-out risk. Google AI Studio app, Colab app, RAG app, and Zapier chatbot and automation.","Hadisa Mariyum":"Pharmacy stock-out risk prediction with Decision Tree (1,500 synthetic records) and dashboard. DocuMind AI RAG study assistant. Traffic Police Multan internship.","Sania Irshad":"Supply chain and stock-out risk platform: Decision Tree reached 78.5% recall. Portfolio optim
